@@ -1,0 +1,10 @@
+{
+  "Name": "Modular Forcefield",
+  "Version": "1.0",
+  "ApiVersion": "1.9",
+  "ScVersion": "2.4",
+  "Description": "Modular forcefield projector with upgrade blocks.",
+  "Author": "",
+  "Link": "",
+  "PackageName": "custom.forcefield"
+}

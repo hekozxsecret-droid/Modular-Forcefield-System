@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SurvivalcraftAPI.Engine" Version="1.9.*" />
+    <PackageReference Include="SurvivalcraftAPI.EntitySystem" Version="1.9.*" />
+    <PackageReference Include="SurvivalcraftAPI.Survivalcraft" Version="1.9.*" />
+  </ItemGroup>
+  <Target Name="MakeScmod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);modinfo.json" DestinationFolder="$(BaseIntermediateOutputPath)scmod" />
+    <ZipDirectory SourceDirectory="$(BaseIntermediateOutputPath)scmod" DestinationFile="Forcefield.scmod" Overwrite="true" />
+  </Target>
+</Project>
