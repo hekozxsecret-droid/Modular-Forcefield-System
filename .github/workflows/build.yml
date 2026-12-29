@@ -1,0 +1,18 @@
+name: Build scmod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build Forcefield.csproj -c Release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Forcefield
+          path: Forcefield.scmod
+          if-no-files-found: error
